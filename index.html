@@ -60,18 +60,18 @@ h1 {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  aspect-ratio: 3 / 4;
+  height: 230px;
   padding: 0 0.9rem;
   border-bottom: 12px solid var(--shelf);
   box-shadow: 0 4px 0 var(--shelf-edge);
 }
 .cover {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
   max-height: 100%;
-  object-fit: contain;
-  object-position: bottom;
+  min-height: 0;
   border-radius: 2px 4px 4px 2px;
   box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
 }

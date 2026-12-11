@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libri</title>
+<meta name="description" content="Books I have read.">
+<style>
+:root {
+  --paper: #f4efe6;
+  --ink: #1f1a16;
+  --muted: #6b6159;
+  --shelf: #8a6a4a;
+  --shelf-edge: #6e523a;
+  --focus: #b5462a;
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1916;
+    --ink: #eee6da;
+    --muted: #a89c8f;
+    --shelf: #5c4632;
+    --shelf-edge: #3f2f21;
+    --focus: #e07a5a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.4 var(--font);
+}
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 16px 4rem;
+}
+h1 {
+  margin: 0 0 2.5rem;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+.shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  row-gap: 3rem;
+}
+.book {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.spot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  padding: 0 0.9rem;
+  border-bottom: 12px solid var(--shelf);
+  box-shadow: 0 4px 0 var(--shelf-edge);
+}
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
+}
+.meta {
+  padding: 1rem 0.9rem 0;
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: 0.95rem;
+  overflow-wrap: break-word;
+}
+.date {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Books I have read</h1>
+
+  <!-- Add a book: copy one <li> block. Newest goes first. -->
+  <ol class="shelf">
+    <li class="book">
+      <div class="spot">
+        <img class="cover" src="covers/handling-difficult-people.jpg" alt="Cover of Handling Difficult People" width="356" height="500">
+      </div>
+      <div class="meta">
+        <p class="title">Handling Difficult People: What to Do When People Try to Push Your Buttons</p>
+        <!-- <time class="date" datetime="2026-12-01">December 2026</time> -->
+      </div>
+    </li>
+    <li class="book">
+      <div class="spot">
+        <img class="cover" src="covers/the-death-of-ivan-ilyich.jpg" alt="Cover of The Death of Ivan Ilyich" width="356" height="475">
+      </div>
+      <div class="meta">
+        <p class="title">The Death of Ivan Ilyich</p>
+        <!-- <time class="date" datetime="2026-12-01">December 2026</time> -->
+      </div>
+    </li>
+  </ol>
+</main>
+</body>
+</html>

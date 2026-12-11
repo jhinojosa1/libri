@@ -58,6 +58,7 @@ h1 {
   grid-template-columns: repeat(auto-fill, calc(var(--book-w) + 3rem));
   justify-content: start;
   row-gap: 3.5rem;
+  overflow-x: clip;
 }
 .book {
   min-width: 0;
@@ -69,12 +70,13 @@ h1 {
   justify-content: center;
   padding-top: 1.5rem;
 }
-/* The board under each book; neighbours join into one shelf. */
+/* The board under each book runs past both edges and is clipped by .shelf,
+   so any row with a book gets a full-width shelf. */
 .spot::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -100vw;
+  right: -100vw;
   bottom: -16px;
   height: 16px;
   background: linear-gradient(var(--wood-top), var(--wood) 35%, var(--wood-dark));

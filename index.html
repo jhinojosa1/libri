@@ -45,10 +45,37 @@ main {
   margin: 0 auto;
   padding: 4rem 16px 5rem;
 }
-h1 {
+.shelf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
   margin: 0 0 3rem;
+}
+h1 {
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 500;
+}
+#years {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+#years button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#years button:hover,
+#years button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .shelf {
   list-style: none;
@@ -60,6 +87,7 @@ h1 {
   row-gap: 3.5rem;
   overflow-x: clip;
 }
+.shelf[hidden] { display: none; }
 .book {
   min-width: 0;
 }
@@ -119,10 +147,13 @@ h1 {
 </head>
 <body>
 <main>
-  <h1>Books I have read</h1>
+  <header class="shelf-header">
+    <h1>Books I have read</h1>
+    <div id="years" role="group" aria-label="Reading year">2026</div>
+  </header>
 
   <!-- Add a book: copy one <li> block. -->
-  <ol class="shelf">
+  <ol class="shelf" data-year="2026" aria-label="Books read in 2026">
     <li class="book">
       <div class="spot">
         <img class="cover" src="covers/blue-ocean-strategy.jpg" alt="Cover of Blue Ocean Strategy" width="332" height="500">
@@ -187,5 +218,29 @@ h1 {
     </li>
   </ol>
 </main>
+<script>
+  const shelves = Array.from(document.querySelectorAll('.shelf[data-year]'));
+  shelves.sort((first, second) => Number(second.dataset.year) - Number(first.dataset.year));
+
+  const yearSelector = document.querySelector('#years');
+  const yearButtons = shelves.map((shelf) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = shelf.dataset.year;
+    button.addEventListener('click', () => selectShelf(shelf));
+    return button;
+  });
+
+  function selectShelf(selectedShelf) {
+    shelves.forEach((shelf, index) => {
+      const selected = shelf === selectedShelf;
+      shelf.hidden = !selected;
+      yearButtons[index].setAttribute('aria-pressed', String(selected));
+    });
+  }
+
+  yearSelector.replaceChildren(...yearButtons);
+  selectShelf(shelves[0]);
+</script>
 </body>
 </html>
